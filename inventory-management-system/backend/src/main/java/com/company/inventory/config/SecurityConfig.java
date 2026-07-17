@@ -57,7 +57,16 @@ public class SecurityConfig {
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/api/auth/**").permitAll()
-                    .requestMatchers("/swagger-ui/**", "/api-docs/**").permitAll()
+                    // springdoc swagger endpoints (different apps/versions may serve different exact paths)
+                    .requestMatchers(
+                            "/swagger-ui.html",
+                            "/swagger-ui/index.html",
+                            "/swagger-ui/**",
+                            "/v3/api-docs",
+                            "/v3/api-docs/**",
+                            "/api-docs",
+                            "/api-docs/**"
+                    ).permitAll()
                     .requestMatchers("/api/admin/**").hasAuthority("ROLE_ADMIN")
                     .requestMatchers("/api/manager/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_MANAGER")
                     .anyRequest().authenticated()
